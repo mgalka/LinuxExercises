@@ -2,6 +2,7 @@ site_name: Linux i Bash od podstaw
 
 nav:
   - Strona główna: index.md
+  - Jak pracować z lekcją: jak-pracowac-z-lekcja.md
   - Podstawy Linuksa:
       - 1. Terminal i pliki: lekcje/01-terminal-i-pliki.md
   - Glosariusz: glosariusz.md

@@ -10,6 +10,7 @@
 
 - Work top-down. Start with an observable end result, identify the mechanisms needed to reach it, and show how to use or configure each mechanism. End with the working result.
 - Give each lesson a theory section, examples for independent analysis, and a task for independent practice. Aim for 85–110 minutes of total work, with a two-hour limit.
+- Follow the legend in `docs/jak-pracowac-z-lekcja.md`. Use ℹ️ for information, 📘 for theory, ❗ for important details, and ✍️ for learner work. Pair each glyph with a visible text label.
 - In the examples, ask the learner to predict the result, run the commands, and explain what changes when one input changes. Give the independent task a clear starting state and observable completion criteria. Place progressive hints and worked solutions in collapsible sections where useful.
 - The first four lessons cover terminal and file navigation, a map of the local Linux system, starting and stopping processes, and building a report from logs with a pipeline.
 

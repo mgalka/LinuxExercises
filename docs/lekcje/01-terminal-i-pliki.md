@@ -1,5 +1,7 @@
 # 1. Terminal i pliki
 
+## ℹ️ Cel lekcji
+
 **Około 90 minut pracy.** W menedżerze plików możesz utworzyć folder, skopiować do niego plik i zmienić nazwę kopii. W tej lekcji wykonasz te operacje z terminala. Docelowy układ projektu w `~/kurs-linux` wygląda tak.
 
 ```text
@@ -12,7 +14,9 @@ lekcja-01-projekt/
 
 Oba pliki będą miały tę samą treść. Sprawdzisz, czy z dowolnego miejsca w systemie potrafisz wskazać kopię jednym poleceniem, a potem otworzysz ją w menedżerze plików.
 
-## Teoria · 15 minut
+Jeśli zaczynasz kurs, zajrzyj do przewodnika [Jak pracować z lekcją](../jak-pracowac-z-lekcja.md).
+
+## 📘 Teoria · 15 minut
 
 ### Terminal, Bash i polecenie
 
@@ -35,7 +39,7 @@ Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wyko
 | `/home/ania/kurs-linux` | [Ścieżka bezwzględna](../glosariusz.md#sciezka-bezwzgledna). Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
 | `kurs-linux` | [Ścieżka względna](../glosariusz.md#sciezka-wzgledna). Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
 
-## Przykłady do samodzielnej analizy · 25 minut
+## ✍️ Przykłady do samodzielnej analizy · 25 minut
 
 ### 1. Zobacz ten sam katalog w terminalu i menedżerze plików
 
@@ -77,7 +81,9 @@ mkdir -p kopie
 ls
 ```
 
-Cudzysłowy sprawiają, że `plik zrodlowy.txt` jest dla Basha jednym argumentem. `cp` przyjmuje źródło i cel. Gdy celem jest istniejący katalog, kopia trafia do niego pod nazwą pliku źródłowego.
+> ❗ **Ważne.** Ujmij ścieżkę zawierającą spacje w cudzysłowy. Dzięki temu Bash potraktuje `plik zrodlowy.txt` jako jeden argument.
+
+`cp` przyjmuje źródło i cel. Gdy celem jest istniejący katalog, kopia trafia do niego pod nazwą pliku źródłowego.
 
 ```bash
 cp -i "plik zrodlowy.txt" kopie/
@@ -94,7 +100,7 @@ ls kopie
 
 `mv` przenosi plik pod ścieżkę docelową. Gdy obie ścieżki są w tym samym katalogu, zmienia jego nazwę. W obu poleceniach opcja `-i` każe najpierw zapytać o zgodę, jeśli plik docelowy już istnieje.
 
-## Zadanie · 40 minut
+## ✍️ Zadanie · 40 minut
 
 Zbuduj projekt z początku lekcji.
 
@@ -138,7 +144,7 @@ Zbuduj projekt z początku lekcji.
     ls "/home/ania/kurs-linux/lekcja-01-projekt/robocze/notatka robocza.txt"
     ```
 
-## Sprawdzenie · 10 minut
+## ✍️ Sprawdzenie · 10 minut
 
 - `ls materialy` uruchomione z katalogu projektu pokazuje `notatka zrodlowa.txt`, a `ls robocze` pokazuje `notatka robocza.txt`.
 - `ls` ze ścieżką bezwzględną wskazuje kopię także po przejściu do `/`.
