@@ -4,6 +4,7 @@ nav:
   - Strona główna: index.md
   - Podstawy Linuksa:
       - 1. Terminal i pliki: lekcje/01-terminal-i-pliki.md
+  - Glosariusz: glosariusz.md
 
 theme:
   name: material

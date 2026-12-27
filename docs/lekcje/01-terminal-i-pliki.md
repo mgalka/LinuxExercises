@@ -16,28 +16,28 @@ Oba pliki będą miały tę samą treść. Sprawdzisz, czy z dowolnego miejsca w
 
 ### Terminal, Bash i polecenie
 
-W menu Linux Mint wyszukaj **Terminal** i otwórz go. Terminal to aplikacja, w której wpisujesz polecenia i oglądasz ich wyniki. Bash to powłoka uruchomiona w terminalu. Odczytuje wpisany wiersz, rozpoznaje polecenie i przekazuje mu argumenty, czyli informacje potrzebne do wykonania pracy.
+W menu Linux Mint wyszukaj **Terminal** i otwórz go. [Terminal](../glosariusz.md#terminal) to aplikacja, w której wpisujesz polecenia i oglądasz ich wyniki. [Bash](../glosariusz.md#bash) to powłoka uruchomiona w terminalu. Odczytuje wpisany wiersz, rozpoznaje polecenie i przekazuje mu [argumenty](../glosariusz.md#argument), czyli informacje potrzebne do wykonania pracy.
 
 Na przykład w wierszu `ls /` poleceniem jest `ls`, a argumentem `/`. Bash uruchamia program `ls`, który wyświetla zawartość wskazanego katalogu. Polecenie `cd` Bash obsługuje sam, ponieważ zmienia ono katalog bieżący powłoki.
 
-Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wykonaniu polecenia znów widzisz znak zachęty, powłoka jest gotowa na kolejne. Niektóre polecenia, na przykład udane `cd`, wracają do znaku zachęty bez wypisywania wyniku.
+Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wykonaniu polecenia znów widzisz [znak zachęty](../glosariusz.md#znak-zachety), powłoka jest gotowa na kolejne. Niektóre polecenia, na przykład udane `cd`, wracają do znaku zachęty bez wypisywania wyniku.
 
 ### Katalog bieżący i ścieżki
 
-Katalog bieżący to miejsce, od którego powłoka i uruchomione z niej programy liczą ścieżki względne. `pwd` pokazuje to miejsce, `ls` bez argumentu wyświetla jego zawartość, a `cd` pozwala przejść do innego katalogu.
+[Katalog bieżący](../glosariusz.md#katalog-biezacy) to miejsce, od którego powłoka i uruchomione z niej programy liczą ścieżki względne. `pwd` pokazuje to miejsce, `ls` bez argumentu wyświetla jego zawartość, a `cd` pozwala przejść do innego katalogu.
 
 | Zapis | Jak go czytać |
 | --- | --- |
 | `/` | Katalog główny systemu plików. |
-| `~` | Katalog domowy. Bash rozwinie `~` na początku ścieżki, np. `~/kurs-linux`, do ścieżki Twojego katalogu domowego. |
+| `~` | [Katalog domowy](../glosariusz.md#katalog-domowy). Bash rozwinie `~` na początku ścieżki, np. `~/kurs-linux`, do ścieżki Twojego katalogu domowego. |
 | `.` | Katalog bieżący. |
 | `..` | Katalog nadrzędny. |
-| `/home/ania/kurs-linux` | Ścieżka bezwzględna. Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
-| `kurs-linux` | Ścieżka względna. Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
+| `/home/ania/kurs-linux` | [Ścieżka bezwzględna](../glosariusz.md#sciezka-bezwzgledna). Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
+| `kurs-linux` | [Ścieżka względna](../glosariusz.md#sciezka-wzgledna). Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
 
 ## Przykłady do samodzielnej analizy · 25 minut
 
-### 1. Znajdź się w tym samym katalogu w terminalu i w GUI
+### 1. Zobacz ten sam katalog w terminalu i menedżerze plików
 
 Wróć do katalogu domowego, sprawdź jego ścieżkę i utwórz katalog do przykładu.
 
@@ -48,7 +48,7 @@ mkdir -p kurs-linux/lekcja-01-przyklad
 ls
 ```
 
-Zapisz ścieżkę wyświetloną przez `pwd`. Wrócisz do niej w zadaniu. `-p` to opcja polecenia `mkdir`, dzięki której powstają też brakujące katalogi po drodze. Otwórz w menedżerze plików katalog domowy i znajdź `kurs-linux/lekcja-01-przyklad`.
+Zapisz ścieżkę wyświetloną przez `pwd`. Wrócisz do niej w zadaniu. `-p` to opcja polecenia `mkdir`, dzięki której powstają też brakujące katalogi po drodze. W [GUI](../glosariusz.md#gui) otwórz menedżer plików, przejdź do katalogu domowego i znajdź `kurs-linux/lekcja-01-przyklad`.
 
 Zapisz, co według Ciebie pokaże każde z dwóch wywołań `pwd`. Porównaj przewidywania z wynikiem po wykonaniu poleceń.
 
