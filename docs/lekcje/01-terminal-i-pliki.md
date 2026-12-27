@@ -1,0 +1,147 @@
+# 1. Terminal i pliki
+
+**Około 90 minut pracy.** W menedżerze plików możesz utworzyć folder, skopiować do niego plik i zmienić nazwę kopii. W tej lekcji wykonasz te operacje z terminala. Docelowy układ projektu w `~/kurs-linux` wygląda tak.
+
+```text
+lekcja-01-projekt/
+├── materialy/
+│   └── notatka zrodlowa.txt
+└── robocze/
+    └── notatka robocza.txt
+```
+
+Oba pliki będą miały tę samą treść. Sprawdzisz, czy z dowolnego miejsca w systemie potrafisz wskazać kopię jednym poleceniem, a potem otworzysz ją w menedżerze plików.
+
+## Teoria · 15 minut
+
+### Terminal, Bash i polecenie
+
+W menu Linux Mint wyszukaj **Terminal** i otwórz go. Terminal to aplikacja, w której wpisujesz polecenia i oglądasz ich wyniki. Bash to powłoka uruchomiona w terminalu. Odczytuje wpisany wiersz, rozpoznaje polecenie i przekazuje mu argumenty, czyli informacje potrzebne do wykonania pracy.
+
+Na przykład w wierszu `ls /` poleceniem jest `ls`, a argumentem `/`. Bash uruchamia program `ls`, który wyświetla zawartość wskazanego katalogu. Polecenie `cd` Bash obsługuje sam, ponieważ zmienia ono katalog bieżący powłoki.
+
+Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wykonaniu polecenia znów widzisz znak zachęty, powłoka jest gotowa na kolejne. Niektóre polecenia, na przykład udane `cd`, wracają do znaku zachęty bez wypisywania wyniku.
+
+### Katalog bieżący i ścieżki
+
+Katalog bieżący to miejsce, od którego powłoka i uruchomione z niej programy liczą ścieżki względne. `pwd` pokazuje to miejsce, `ls` bez argumentu wyświetla jego zawartość, a `cd` pozwala przejść do innego katalogu.
+
+| Zapis | Jak go czytać |
+| --- | --- |
+| `/` | Katalog główny systemu plików. |
+| `~` | Katalog domowy. Bash rozwinie `~` na początku ścieżki, np. `~/kurs-linux`, do ścieżki Twojego katalogu domowego. |
+| `.` | Katalog bieżący. |
+| `..` | Katalog nadrzędny. |
+| `/home/ania/kurs-linux` | Ścieżka bezwzględna. Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
+| `kurs-linux` | Ścieżka względna. Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
+
+## Przykłady do samodzielnej analizy · 25 minut
+
+### 1. Znajdź się w tym samym katalogu w terminalu i w GUI
+
+Wróć do katalogu domowego, sprawdź jego ścieżkę i utwórz katalog do przykładu.
+
+```bash
+cd ~
+pwd
+mkdir -p kurs-linux/lekcja-01-przyklad
+ls
+```
+
+Zapisz ścieżkę wyświetloną przez `pwd`. Wrócisz do niej w zadaniu. `-p` to opcja polecenia `mkdir`, dzięki której powstają też brakujące katalogi po drodze. Otwórz w menedżerze plików katalog domowy i znajdź `kurs-linux/lekcja-01-przyklad`.
+
+Zapisz, co według Ciebie pokaże każde z dwóch wywołań `pwd`. Porównaj przewidywania z wynikiem po wykonaniu poleceń.
+
+```bash
+cd kurs-linux/lekcja-01-przyklad
+pwd
+cd ..
+pwd
+ls .
+```
+
+Teraz spróbuj ponownie wykonać `cd kurs-linux/lekcja-01-przyklad`. Przed wykonaniem ustal, w jakim katalogu Bash zacznie szukać `kurs-linux`. Po komunikacie o błędzie wykonaj `pwd`, żeby sprawdzić, gdzie nadal jesteś. Następnie wejdź do katalogu przykładu, podając `cd` ścieżkę zaczynającą się od `~`.
+
+```bash
+cd ~/kurs-linux/lekcja-01-przyklad
+pwd
+```
+
+### 2. Skopiuj plik i zmień nazwę kopii
+
+W katalogu przykładu utwórz pusty plik poleceniem `touch` i przygotuj osobne miejsce na kopię.
+
+```bash
+touch "plik zrodlowy.txt"
+mkdir -p kopie
+ls
+```
+
+Cudzysłowy sprawiają, że `plik zrodlowy.txt` jest dla Basha jednym argumentem. `cp` przyjmuje źródło i cel. Gdy celem jest istniejący katalog, kopia trafia do niego pod nazwą pliku źródłowego.
+
+```bash
+cp -i "plik zrodlowy.txt" kopie/
+ls kopie
+```
+
+Sprawdź też w GUI, czy plik jest w obu katalogach. Teraz użyj `mv` z dwiema ścieżkami w katalogu `kopie`. Przewidź, jakie nazwy zobaczysz, i sprawdź wynik.
+
+```bash
+mv -i "kopie/plik zrodlowy.txt" "kopie/kopia pliku.txt"
+ls .
+ls kopie
+```
+
+`mv` przenosi plik pod ścieżkę docelową. Gdy obie ścieżki są w tym samym katalogu, zmienia jego nazwę. W obu poleceniach opcja `-i` każe najpierw zapytać o zgodę, jeśli plik docelowy już istnieje.
+
+## Zadanie · 40 minut
+
+Zbuduj projekt z początku lekcji.
+
+1. W terminalu utwórz `~/kurs-linux/lekcja-01-projekt` oraz znajdujące się w nim katalogi `materialy` i `robocze`.
+2. Otwórz edytor tekstu z menu Mint. Wpisz zdanie `Pierwszy projekt z terminala.` i zapisz plik jako `notatka zrodlowa.txt` w katalogu `materialy`.
+3. W terminalu skopiuj plik do `robocze`. Sprawdź, pod jaką nazwą pojawił się w tym katalogu. Następnie zmień nazwę kopii na `notatka robocza.txt`.
+4. Przejdź do `/` i użyj `ls` ze ścieżką bezwzględną do kopii. Ścieżkę złóż z wyniku `pwd` dla katalogu domowego i dalszej drogi do pliku. Odnajdź plik także w menedżerze plików i otwórz go.
+
+??? tip "Wskazówka 1 · Ustal miejsce i kolejność"
+
+    Wejdź do katalogu projektu. Czy z tego miejsca możesz wskazać źródło ścieżką zaczynającą się od `materialy/`? Wykonaj kopiowanie, sprawdź zawartość `robocze` i dopiero wtedy zmień nazwę kopii.
+
+??? tip "Wskazówka 2 · Ustal argumenty poleceń"
+
+    W `cp -i` pierwszym argumentem po opcji jest ścieżka do pliku źródłowego, a drugim jest `robocze/`. W poleceniu `mv -i` obie ścieżki zaczynają się od `robocze/`. Ujmij każdą ścieżkę ze spacją w cudzysłowy.
+
+??? success "Przykładowe rozwiązanie"
+
+    Utwórz katalogi. Zapisz plik źródłowy w edytorze tekstu, zgodnie z krokiem 2 zadania.
+
+    ```bash
+    mkdir -p ~/kurs-linux/lekcja-01-projekt
+    cd ~/kurs-linux/lekcja-01-projekt
+    mkdir -p materialy robocze
+    ```
+
+    Następnie skopiuj zapisany plik i zmień nazwę kopii.
+
+    ```bash
+    cp -i "materialy/notatka zrodlowa.txt" robocze/
+    ls robocze
+    mv -i "robocze/notatka zrodlowa.txt" "robocze/notatka robocza.txt"
+    ls materialy
+    ls robocze
+    ```
+
+    Jeśli `pwd` w Twoim katalogu domowym pokazał `/home/ania`, sprawdzenie z katalogu głównego wygląda tak. Podstaw ścieżkę do swojego katalogu domowego.
+
+    ```bash
+    cd /
+    ls "/home/ania/kurs-linux/lekcja-01-projekt/robocze/notatka robocza.txt"
+    ```
+
+## Sprawdzenie · 10 minut
+
+- `ls materialy` uruchomione z katalogu projektu pokazuje `notatka zrodlowa.txt`, a `ls robocze` pokazuje `notatka robocza.txt`.
+- `ls` ze ścieżką bezwzględną wskazuje kopię także po przejściu do `/`.
+- Po otwarciu obu plików w GUI widzisz w każdym zdanie `Pierwszy projekt z terminala.`.
+
+Wyjaśnij własnymi słowami, dlaczego ścieżka `robocze/notatka robocza.txt` zaczyna wskazywać inne miejsce po przejściu do `/`, choć plik został w tym samym katalogu. W następnej lekcji wykorzystasz tę samą umiejętność do oglądania katalogów i plików własnego systemu.

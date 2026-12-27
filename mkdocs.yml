@@ -1,5 +1,10 @@
 site_name: Linux i Bash od podstaw
 
+nav:
+  - Strona główna: index.md
+  - Podstawy Linuksa:
+      - 1. Terminal i pliki: lekcje/01-terminal-i-pliki.md
+
 theme:
   name: material
   language: pl
