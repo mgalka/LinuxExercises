@@ -1,4 +1,5 @@
 /.venv/
+/.worktrees/
 /site/
 /docs/do-pobrania/
 

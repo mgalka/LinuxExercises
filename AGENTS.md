@@ -24,5 +24,7 @@
 
 ## Changes and verification
 
+- Use a prefix that reflects the purpose of each working branch, such as `dev/` for development or `fix/` for fixes.
+- Create new Git worktrees under `.worktrees/` at the repository root. Keep that directory out of version control.
 - Keep every commit atomic. Stage the files for one coherent change and check the staged diff before committing.
 - Run `mkdocs build --strict` for site changes. When an exercise changes, check its commands against the target environment and verify that the published lesson links to the intended ZIP once the package is generated.
