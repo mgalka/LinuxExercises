@@ -1,0 +1,16 @@
+site_name: Linux i Bash od podstaw
+
+theme:
+  name: material
+  language: pl
+  features:
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
