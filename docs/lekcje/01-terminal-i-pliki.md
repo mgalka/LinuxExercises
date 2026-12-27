@@ -39,6 +39,8 @@ Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wyko
 | `/home/ania/kurs-linux` | [Ścieżka bezwzględna](../glosariusz.md#sciezka-bezwzgledna). Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
 | `kurs-linux` | [Ścieżka względna](../glosariusz.md#sciezka-wzgledna). Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
 
+Ścieżka względna opisuje drogę od miejsca, które pokazuje `pwd`. Jeśli jesteś w `/home/ania`, zapis `kurs-linux/lekcja-01-przyklad` prowadzi do `/home/ania/kurs-linux/lekcja-01-przyklad`. Po przejściu do `/home/ania/kurs-linux` wystarczy `lekcja-01-przyklad`. Ten sam dłuższy zapis prowadziłby teraz do `/home/ania/kurs-linux/kurs-linux/lekcja-01-przyklad`. Ścieżka względna zależy więc od punktu startu.
+
 ## ✍️ Przykłady do samodzielnej analizy · 25 minut
 
 ### 1. Zobacz ten sam katalog w terminalu i menedżerze plików
@@ -52,7 +54,9 @@ mkdir -p kurs-linux/lekcja-01-przyklad
 ls
 ```
 
-Zapisz ścieżkę wyświetloną przez `pwd`. Wrócisz do niej w zadaniu. `-p` to opcja polecenia `mkdir`, dzięki której powstają też brakujące katalogi po drodze. W [GUI](../glosariusz.md#gui) otwórz menedżer plików, przejdź do katalogu domowego i znajdź `kurs-linux/lekcja-01-przyklad`.
+`cd ~` przechodzi do katalogu domowego, a `pwd` wypisuje jego ścieżkę. Zapisz ją do zadania. `mkdir -p` tworzy katalog przykładu i brakujące katalogi po drodze. `ls` pokazuje zawartość katalogu domowego, w której pojawił się `kurs-linux`.
+
+W [GUI](../glosariusz.md#gui) otwórz menedżer plików, przejdź do katalogu domowego i znajdź `kurs-linux/lekcja-01-przyklad`.
 
 Zapisz, co według Ciebie pokaże każde z dwóch wywołań `pwd`. Porównaj przewidywania z wynikiem po wykonaniu poleceń.
 
@@ -64,6 +68,8 @@ pwd
 ls .
 ```
 
+Pierwsze `cd` przechodzi do katalogu przykładu i pierwsze `pwd` pokazuje jego ścieżkę. `cd ..` przechodzi o jeden poziom wyżej, do `kurs-linux`, co potwierdza drugie `pwd`. `ls .` wyświetla zawartość tego katalogu.
+
 Teraz spróbuj ponownie wykonać `cd kurs-linux/lekcja-01-przyklad`. Przed wykonaniem ustal, w jakim katalogu Bash zacznie szukać `kurs-linux`. Po komunikacie o błędzie wykonaj `pwd`, żeby sprawdzić, gdzie nadal jesteś. Następnie wejdź do katalogu przykładu, podając `cd` ścieżkę zaczynającą się od `~`.
 
 ```bash
@@ -71,15 +77,30 @@ cd ~/kurs-linux/lekcja-01-przyklad
 pwd
 ```
 
+Tu Bash podstawia ścieżkę katalogu domowego w miejsce `~`, a `cd` przechodzi do katalogu przykładu. Wynik `pwd` powinien zgadzać się z pierwszym wynikiem z poprzedniego bloku.
+
+Przewidź teraz, gdzie trafisz po samym `cd`, a gdzie po `cd -`. Wykonaj blok z katalogu przykładu.
+
+```bash
+cd
+pwd
+cd -
+pwd
+```
+
+`cd` bez argumentu przechodzi do katalogu domowego. `cd -` wraca do poprzedniego katalogu, tutaj `lekcja-01-przyklad`, i wypisuje jego ścieżkę. Oba wywołania `pwd` pozwalają sprawdzić, gdzie jesteś po każdym przejściu.
+
 ### 2. Skopiuj plik i zmień nazwę kopii
 
-W katalogu przykładu utwórz pusty plik poleceniem `touch` i przygotuj osobne miejsce na kopię.
+Przygotuj w katalogu przykładu plik źródłowy i miejsce na kopię.
 
 ```bash
 touch "plik zrodlowy.txt"
 mkdir -p kopie
 ls
 ```
+
+`touch` tworzy pusty plik pod podaną nazwą, jeśli plik jeszcze nie istnieje. `mkdir -p` przygotowuje podkatalog `kopie`. Po `ls` zobaczysz obie pozycje w katalogu przykładu.
 
 > ❗ **Ważne.** Ujmij ścieżkę zawierającą spacje w cudzysłowy. Dzięki temu Bash potraktuje `plik zrodlowy.txt` jako jeden argument.
 
@@ -90,6 +111,8 @@ cp -i "plik zrodlowy.txt" kopie/
 ls kopie
 ```
 
+`cp -i` kopiuje plik do `kopie/`. Opcja `-i` każe zapytać o zgodę, jeśli plik docelowy już istnieje. `ls kopie` wyświetla zawartość podkatalogu i pozwala sprawdzić nazwę kopii.
+
 Sprawdź też w GUI, czy plik jest w obu katalogach. Teraz użyj `mv` z dwiema ścieżkami w katalogu `kopie`. Przewidź, jakie nazwy zobaczysz, i sprawdź wynik.
 
 ```bash
@@ -98,7 +121,7 @@ ls .
 ls kopie
 ```
 
-`mv` przenosi plik pod ścieżkę docelową. Gdy obie ścieżki są w tym samym katalogu, zmienia jego nazwę. W obu poleceniach opcja `-i` każe najpierw zapytać o zgodę, jeśli plik docelowy już istnieje.
+`mv -i` przenosi plik pod ścieżkę docelową. Obie ścieżki są w `kopie`, więc zmienia się nazwa kopii. `-i` działa tu tak samo jak w `cp`. `ls .` pokazuje plik źródłowy, a `ls kopie` pokazuje teraz `kopia pliku.txt`.
 
 ## ✍️ Zadanie · 40 minut
 
@@ -119,13 +142,15 @@ Zbuduj projekt z początku lekcji.
 
 ??? success "Przykładowe rozwiązanie"
 
-    Utwórz katalogi. Zapisz plik źródłowy w edytorze tekstu, zgodnie z krokiem 2 zadania.
+    Zacznij od przygotowania katalogów.
 
     ```bash
     mkdir -p ~/kurs-linux/lekcja-01-projekt
     cd ~/kurs-linux/lekcja-01-projekt
     mkdir -p materialy robocze
     ```
+
+    Pierwsze `mkdir -p` tworzy katalog projektu. Po `cd` jesteś w projekcie, więc drugie `mkdir -p` tworzy w nim `materialy` i `robocze`. Zapisz plik źródłowy w edytorze tekstu, zgodnie z krokiem 2 zadania.
 
     Następnie skopiuj zapisany plik i zmień nazwę kopii.
 
@@ -137,12 +162,16 @@ Zbuduj projekt z początku lekcji.
     ls robocze
     ```
 
+    Pierwsze `ls robocze` pokazuje kopię pod nazwą `notatka zrodlowa.txt`. Po `mv -i` polecenie `ls materialy` pokazuje nadal plik źródłowy, a ostatnie `ls robocze` pokazuje kopię pod nazwą `notatka robocza.txt`.
+
     Jeśli `pwd` w Twoim katalogu domowym pokazał `/home/ania`, sprawdzenie z katalogu głównego wygląda tak. Podstaw ścieżkę do swojego katalogu domowego.
 
     ```bash
     cd /
     ls "/home/ania/kurs-linux/lekcja-01-projekt/robocze/notatka robocza.txt"
     ```
+
+    `cd /` przechodzi do katalogu głównego. `ls` wskazuje kopię za pomocą pełnej ścieżki, więc działa także z tego miejsca.
 
 ## ✍️ Sprawdzenie · 10 minut
 

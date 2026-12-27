@@ -24,7 +24,7 @@ Katalog, w którym w danej chwili pracuje powłoka lub program. Od niego liczy s
 
 ## Katalog domowy
 
-Katalog przeznaczony na pliki i ustawienia danego użytkownika. Na przykład katalogiem domowym użytkownika `ania` może być `/home/ania`. W Bashu polecenie `cd ~` przenosi Cię do Twojego katalogu domowego.
+Katalog przeznaczony na pliki i ustawienia danego użytkownika. Na przykład katalogiem domowym użytkownika `ania` może być `/home/ania`. W Bashu możesz do niego przejść poleceniem `cd` bez argumentu albo poleceniem `cd ~`.
 
 ## Katalog główny
 
