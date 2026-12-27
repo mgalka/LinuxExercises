@@ -2,7 +2,7 @@
 
 ## ℹ️ Cel lekcji
 
-**Około 90 minut pracy.** W Linuksie [katalog](../glosariusz.md#katalog) to to samo co folder w Windowsie. W tym kursie będziemy używać nazwy **katalog**.
+**Około 90 minut pracy.** W Linuksie [katalog](../glosariusz.md#katalog) (ang. *directory*) to to samo co folder w Windowsie. W tym kursie będziemy używać nazwy **katalog**.
 
 ### Po tej lekcji będziesz umiał
 
@@ -10,7 +10,7 @@
 - przechodzić między katalogami oraz wskazywać pliki za pomocą ścieżek względnych i bezwzględnych
 - tworzyć katalogi, kopiować pliki i zmieniać ich nazwy z terminala
 
-Na koniec w `~/kurs-linux` utworzysz projekt o takim układzie.
+Na koniec w `~/kurs-linux` utworzysz projekt z dwoma [plikami](../glosariusz.md#plik) (ang. *files*).
 
 ```text
 lekcja-01-projekt/
@@ -20,7 +20,7 @@ lekcja-01-projekt/
     └── notatka robocza.txt
 ```
 
-Oba pliki będą miały tę samą treść. Sprawdzisz, czy z dowolnego miejsca w systemie potrafisz wskazać kopię jednym poleceniem, a potem otworzysz ją w menedżerze plików.
+Oba pliki będą miały tę samą treść. Sprawdzisz, czy z dowolnego miejsca w systemie potrafisz wskazać kopię jednym poleceniem, a potem otworzysz ją w [menedżerze plików](../glosariusz.md#menedzer-plikow) (ang. *file manager*).
 
 Jeśli zaczynasz kurs, zajrzyj do przewodnika [Jak pracować z lekcją](../jak-pracowac-z-lekcja.md).
 
@@ -28,24 +28,28 @@ Jeśli zaczynasz kurs, zajrzyj do przewodnika [Jak pracować z lekcją](../jak-p
 
 ### Terminal, Bash i polecenie
 
-W menu Linux Mint wyszukaj **Terminal** i otwórz go. [Terminal](../glosariusz.md#terminal) to aplikacja, w której wpisujesz polecenia i oglądasz ich wyniki. [Bash](../glosariusz.md#bash) to powłoka uruchomiona w terminalu. Odczytuje wpisany wiersz, rozpoznaje polecenie i przekazuje mu [argumenty](../glosariusz.md#argument), czyli informacje potrzebne do wykonania pracy.
+W menu Linux Mint wyszukaj **Terminal** i otwórz go. [Terminal](../glosariusz.md#terminal) to aplikacja, w której wpisujesz [polecenia](../glosariusz.md#polecenie) (ang. *commands*) i oglądasz ich wyniki.
+
+[Bash](../glosariusz.md#bash) to [powłoka](../glosariusz.md#powoka) (ang. *shell*) uruchomiona w terminalu. Odczytuje wpisany wiersz, rozpoznaje polecenie i przekazuje mu [argumenty](../glosariusz.md#argument) (ang. *arguments*), czyli informacje potrzebne do wykonania pracy.
 
 Na przykład w wierszu `ls /` poleceniem jest `ls`, a argumentem `/`. Bash uruchamia program `ls`, który wyświetla zawartość wskazanego katalogu. Polecenie `cd` Bash obsługuje sam, ponieważ zmienia ono katalog bieżący powłoki.
 
-Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wykonaniu polecenia znów widzisz [znak zachęty](../glosariusz.md#znak-zachety), powłoka jest gotowa na kolejne. Niektóre polecenia, na przykład udane `cd`, wracają do znaku zachęty bez wypisywania wyniku.
+Wykonuj polecenia po kolei i zatwierdzaj każde klawiszem **Enter**. Gdy po wykonaniu polecenia znów widzisz [znak zachęty](../glosariusz.md#znak-zachety) (ang. *prompt*), powłoka jest gotowa na kolejne. Niektóre polecenia, na przykład udane `cd`, wracają do znaku zachęty bez wypisywania wyniku.
 
 ### Katalog bieżący i ścieżki
 
-[Katalog bieżący](../glosariusz.md#katalog-biezacy) to miejsce, od którego powłoka i uruchomione z niej programy liczą ścieżki względne. `pwd` pokazuje to miejsce, `ls` bez argumentu wyświetla jego zawartość, a `cd` pozwala przejść do innego katalogu.
+[Katalog bieżący](../glosariusz.md#katalog-biezacy) (ang. *current working directory*) to miejsce, w którym teraz pracuje powłoka. `pwd` pokazuje to miejsce, `ls` bez argumentu wyświetla jego zawartość, a `cd` pozwala przejść do innego katalogu.
+
+[Ścieżka](../glosariusz.md#sciezka) (ang. *path*) wskazuje drogę do pliku lub katalogu. Możesz podać ją od katalogu głównego albo od katalogu bieżącego.
 
 | Zapis | Jak go czytać |
 | --- | --- |
-| `/` | Katalog główny systemu plików. |
-| `~` | [Katalog domowy](../glosariusz.md#katalog-domowy). Bash rozwinie `~` na początku ścieżki, np. `~/kurs-linux`, do ścieżki Twojego katalogu domowego. |
+| `/` | [Katalog główny](../glosariusz.md#katalog-gowny) (ang. *root directory*) systemu plików. |
+| `~` | [Katalog domowy](../glosariusz.md#katalog-domowy) (ang. *home directory*). Bash rozwinie `~` na początku ścieżki, np. `~/kurs-linux`, do ścieżki Twojego katalogu domowego. |
 | `.` | Katalog bieżący. |
-| `..` | Katalog nadrzędny. |
-| `/home/ania/kurs-linux` | [Ścieżka bezwzględna](../glosariusz.md#sciezka-bezwzgledna). Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
-| `kurs-linux` | [Ścieżka względna](../glosariusz.md#sciezka-wzgledna). Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
+| `..` | [Katalog nadrzędny](../glosariusz.md#katalog-nadrzedny) (ang. *parent directory*). |
+| `/home/ania/kurs-linux` | [Ścieżka bezwzględna](../glosariusz.md#sciezka-bezwzgledna) (ang. *absolute path*). Zaczyna się od `/` i wskazuje to samo miejsce z każdego katalogu. |
+| `kurs-linux` | [Ścieżka względna](../glosariusz.md#sciezka-wzgledna) (ang. *relative path*). Wskazuje katalog `kurs-linux` wewnątrz katalogu bieżącego. |
 
 Ścieżka względna opisuje drogę od miejsca, które pokazuje `pwd`. Jeśli jesteś w `/home/ania`, zapis `kurs-linux/lekcja-01-przyklad` prowadzi do `/home/ania/kurs-linux/lekcja-01-przyklad`. Po przejściu do `/home/ania/kurs-linux` wystarczy `lekcja-01-przyklad`. Ten sam dłuższy zapis prowadziłby teraz do `/home/ania/kurs-linux/kurs-linux/lekcja-01-przyklad`. Ścieżka względna zależy więc od punktu startu.
 
@@ -64,7 +68,7 @@ ls
 
 `cd ~` przechodzi do katalogu domowego, a `pwd` wypisuje jego ścieżkę. Zapisz ją do zadania. `mkdir -p` tworzy katalog przykładu i brakujące katalogi po drodze. `ls` pokazuje zawartość katalogu domowego, w której pojawił się `kurs-linux`.
 
-W [GUI](../glosariusz.md#gui) otwórz menedżer plików, przejdź do katalogu domowego i znajdź `kurs-linux/lekcja-01-przyklad`.
+W [interfejsie graficznym](../glosariusz.md#gui) (GUI, ang. *graphical user interface*) otwórz menedżer plików, przejdź do katalogu domowego i znajdź `kurs-linux/lekcja-01-przyklad`.
 
 Zapisz, co według Ciebie pokaże każde z dwóch wywołań `pwd`. Porównaj przewidywania z wynikiem po wykonaniu poleceń.
 
@@ -112,14 +116,14 @@ ls
 
 > ❗ **Ważne.** Ujmij ścieżkę zawierającą spacje w cudzysłowy. Dzięki temu Bash potraktuje `plik zrodlowy.txt` jako jeden argument.
 
-`cp` przyjmuje źródło i cel. Gdy celem jest istniejący katalog, kopia trafia do niego pod nazwą pliku źródłowego.
+`cp` przyjmuje źródło (ang. *source*) i cel (ang. *destination*). Gdy celem jest istniejący katalog, kopia trafia do niego pod nazwą pliku źródłowego.
 
 ```bash
 cp -i "plik zrodlowy.txt" kopie/
 ls kopie
 ```
 
-`cp -i` kopiuje plik do `kopie/`. Opcja `-i` każe zapytać o zgodę, jeśli plik docelowy już istnieje. `ls kopie` wyświetla zawartość podkatalogu i pozwala sprawdzić nazwę kopii.
+`cp -i` kopiuje plik do `kopie/`. `-i` to [opcja](../glosariusz.md#opcja) (ang. *option*), dzięki której `cp` pyta o zgodę, jeśli plik docelowy już istnieje. `ls kopie` wyświetla zawartość podkatalogu i pozwala sprawdzić nazwę kopii.
 
 Sprawdź też w GUI, czy plik jest w obu katalogach. Teraz użyj `mv` z dwiema ścieżkami w katalogu `kopie`. Przewidź, jakie nazwy zobaczysz, i sprawdź wynik.
 

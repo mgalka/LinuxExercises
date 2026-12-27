@@ -17,7 +17,7 @@
 ## Repository and publishing
 
 - Keep MkDocs Material configuration in `mkdocs.yml` and the course pages in `docs/`. Put lesson text and task instructions in `docs/lekcje/`.
-- Keep shared definitions in `docs/glosariusz.md`. Add terms as lessons introduce them and link to their entries from the relevant lesson passages.
+- Keep shared definitions in `docs/glosariusz.md`. Add terms as lessons introduce them and link to their entries from the relevant lesson passages. Give the English equivalent of a Polish technical term when you first explain it and in its glossary entry.
 - Store exercise inputs and starter files in `cwiczenia/<lesson-id>/` when a lesson needs them. Use the same ID for the lesson page, exercise directory, and ZIP, for example `04-potoki-i-logi`.
 - Keep build tooling in `tools/`. Generate exercise ZIPs from `cwiczenia/` into `docs/do-pobrania/` before building the site. Link the relevant ZIP from its lesson page. MkDocs writes the publishable site to `site/`.
 - Use `uv venv` for the local authoring environment. Keep `.venv/`, generated ZIPs, and `site/` out of Git.
