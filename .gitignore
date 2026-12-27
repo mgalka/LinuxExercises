@@ -1,0 +1,6 @@
+/.venv/
+/site/
+/docs/do-pobrania/
+
+.DS_Store
+__pycache__/
