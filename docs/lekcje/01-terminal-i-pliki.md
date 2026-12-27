@@ -2,7 +2,15 @@
 
 ## ℹ️ Cel lekcji
 
-**Około 90 minut pracy.** W menedżerze plików możesz utworzyć folder, skopiować do niego plik i zmienić nazwę kopii. W tej lekcji wykonasz te operacje z terminala. Docelowy układ projektu w `~/kurs-linux` wygląda tak.
+**Około 90 minut pracy.** W Linuksie [katalog](../glosariusz.md#katalog) to to samo co folder w Windowsie. W tym kursie będziemy używać nazwy **katalog**.
+
+### Po tej lekcji będziesz umiał
+
+- wyjaśnić, do czego służą terminal i Bash
+- przechodzić między katalogami oraz wskazywać pliki za pomocą ścieżek względnych i bezwzględnych
+- tworzyć katalogi, kopiować pliki i zmieniać ich nazwy z terminala
+
+Na koniec w `~/kurs-linux` utworzysz projekt o takim układzie.
 
 ```text
 lekcja-01-projekt/
