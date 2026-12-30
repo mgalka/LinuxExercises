@@ -5,6 +5,7 @@ nav:
   - Jak pracować z lekcją: jak-pracowac-z-lekcja.md
   - Podstawy Linuksa:
       - 1. Terminal i pliki: lekcje/01-terminal-i-pliki.md
+      - 2. Mapa lokalnego systemu Linux: lekcje/02-mapa-systemu.md
   - Glosariusz: glosariusz.md
 
 theme:

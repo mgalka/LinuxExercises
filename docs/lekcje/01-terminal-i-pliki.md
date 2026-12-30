@@ -191,4 +191,4 @@ Zbuduj projekt z początku lekcji.
 - `ls` ze ścieżką bezwzględną wskazuje kopię także po przejściu do `/`.
 - Po otwarciu obu plików w GUI widzisz w każdym zdanie `Pierwszy projekt z terminala.`.
 
-Wyjaśnij własnymi słowami, dlaczego ścieżka `robocze/notatka robocza.txt` zaczyna wskazywać inne miejsce po przejściu do `/`, choć plik został w tym samym katalogu. W następnej lekcji wykorzystasz tę samą umiejętność do oglądania katalogów i plików własnego systemu.
+Wyjaśnij własnymi słowami, dlaczego ścieżka `robocze/notatka robocza.txt` zaczyna wskazywać inne miejsce po przejściu do `/`, choć plik został w tym samym katalogu. W lekcji [Mapa lokalnego systemu Linux](02-mapa-systemu.md) wykorzystasz tę samą umiejętność do oglądania katalogów i plików własnego systemu.
